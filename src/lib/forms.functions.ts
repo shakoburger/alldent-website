@@ -17,29 +17,82 @@ export const submitAppointment = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => appointmentSchema.parse(d))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("appointments").insert({
-      first_name: data.firstName,
-      last_name: data.lastName,
-      email: data.email,
-      phone: data.phone,
-      preferred_date: data.preferredDate,
-      preferred_time: data.preferredTime,
-      service: data.service,
-      patient_type: data.patientType,
-      notes: data.notes || null,
-    });
-    if (error) throw new Error(error.message);
 
-    // Try to send confirmation + notification emails if email infra is configured.
-    // No-op if templates / email domain are not yet set up.
+    // 1. Insert appointment
+    const { data: inserted, error } = await supabaseAdmin
+      .from("appointments")
+      .insert({
+        first_name: data.firstName,
+        last_name: data.lastName,
+        email: data.email,
+        phone: data.phone,
+        preferred_date: data.preferredDate,
+        preferred_time: data.preferredTime,
+        service: data.service,
+        patient_type: data.patientType,
+        notes: data.notes || null,
+      })
+      .select("id, created_at")
+      .single();
+    if (error || !inserted) throw new Error(error?.message || "Could not save appointment");
+
+    // 2. Generate branded PDF + upload to storage, get signed URL
+    let pdfUrl: string | null = null;
     try {
-      const baseUrl = process.env.SUPABASE_URL?.replace(".supabase.co", "");
-      void baseUrl;
-    } catch {
-      /* email infra not yet configured */
+      const { buildBookingPdf } = await import("./booking-pdf.server");
+      const bytes = buildBookingPdf({
+        id: inserted.id,
+        firstName: data.firstName,
+        lastName: data.lastName,
+        email: data.email,
+        phone: data.phone,
+        preferredDate: data.preferredDate,
+        preferredTime: data.preferredTime,
+        service: data.service,
+        patientType: data.patientType,
+        notes: data.notes,
+        createdAt: inserted.created_at,
+      });
+      const path = `${inserted.id}/ALLDENT-Appointment-${data.lastName}-${inserted.id.slice(0, 8)}.pdf`;
+      const { error: upErr } = await supabaseAdmin.storage
+        .from("booking-pdfs")
+        .upload(path, bytes, {
+          contentType: "application/pdf",
+          upsert: true,
+        });
+      if (upErr) throw upErr;
+      // Signed URL valid for 90 days
+      const { data: signed, error: signErr } = await supabaseAdmin.storage
+        .from("booking-pdfs")
+        .createSignedUrl(path, 60 * 60 * 24 * 90);
+      if (signErr) throw signErr;
+      pdfUrl = signed?.signedUrl ?? null;
+    } catch (e) {
+      console.error("[booking pdf] failed", e);
     }
 
-    return { ok: true as const };
+    // 3. Try sending emails via Lovable Emails (if configured).
+    //    Silently no-op when the email infra isn't set up yet.
+    try {
+      const { sendBookingEmails } = await import("./booking-emails.server");
+      await sendBookingEmails({
+        bookingId: inserted.id,
+        firstName: data.firstName,
+        lastName: data.lastName,
+        email: data.email,
+        phone: data.phone,
+        preferredDate: data.preferredDate,
+        preferredTime: data.preferredTime,
+        service: data.service,
+        patientType: data.patientType,
+        notes: data.notes,
+        pdfUrl,
+      });
+    } catch (e) {
+      console.warn("[booking emails] skipped or failed", e);
+    }
+
+    return { ok: true as const, id: inserted.id, pdfUrl };
   });
 
 const contactSchema = z.object({

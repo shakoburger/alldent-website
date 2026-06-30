@@ -78,25 +78,64 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ALLDENT Family Dental — Modern Dentist in Mississauga" },
+      { title: "ALLDENT Family Dental — Dentist in Mississauga, ON | Dr. Rami Gilada" },
       {
         name: "description",
         content:
-          "ALLDENT Family Dental in Mississauga offers complete family, cosmetic, and emergency dental care with a personalized, comfortable approach.",
+          "ALLDENT Family Dental in Mississauga, Ontario — modern family, cosmetic, implant, Invisalign and emergency dentistry led by Dr. Rami Gilada. Book online today.",
       },
-      { name: "theme-color", content: "#0a2540" },
+      {
+        name: "keywords",
+        content:
+          "dentist Mississauga, family dentist Mississauga, dentist near me Mississauga, ALLDENT, Dr. Rami Gilada, cosmetic dentistry Mississauga, Invisalign Mississauga, dental implants Mississauga, emergency dentist Mississauga, teeth whitening Mississauga, dentist Square One, dentist Port Credit, dentist Streetsville, dentist Erin Mills, dentist Meadowvale, dentist Cooksville, dentist Brampton, dentist Etobicoke, dentist Oakville, dentist Ontario Canada",
+      },
+      { name: "author", content: "ALLDENT Family Dental" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+      { name: "googlebot", content: "index, follow" },
+      { name: "theme-color", content: "#0B2341" },
+      { name: "geo.region", content: "CA-ON" },
+      { name: "geo.placename", content: "Mississauga, Ontario, Canada" },
+      { name: "geo.position", content: "43.5890;-79.6441" },
+      { name: "ICBM", content: "43.5890, -79.6441" },
+      { name: "language", content: "en-CA" },
+      { httpEquiv: "content-language", content: "en-CA" },
       { property: "og:site_name", content: "ALLDENT Family Dental" },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "ALLDENT Family Dental — Modern Dentist in Mississauga" },
+      { property: "og:locale", content: "en_CA" },
+      { property: "og:country-name", content: "Canada" },
+      { property: "og:region", content: "Ontario" },
+      { property: "og:locality", content: "Mississauga" },
+      { property: "og:title", content: "ALLDENT Family Dental — Dentist in Mississauga, Ontario" },
       {
         property: "og:description",
         content:
-          "Modern family, cosmetic, and emergency dentistry in Mississauga, Ontario. Personalized care for healthy, beautiful smiles.",
+          "Modern family, cosmetic, implant and emergency dentistry in Mississauga, Ontario, Canada. Personalized care for healthy, beautiful smiles.",
       },
+      {
+        property: "og:image",
+        content: "https://alldent-smile-craft.lovable.app/og-image.jpg",
+      },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "ALLDENT Family Dental clinic in Mississauga, Ontario" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "ALLDENT Family Dental — Dentist in Mississauga, ON" },
+      {
+        name: "twitter:description",
+        content: "Premium family, cosmetic, and emergency dentistry in Mississauga, Ontario, Canada.",
+      },
+      {
+        name: "twitter:image",
+        content: "https://alldent-smile-craft.lovable.app/og-image.jpg",
+      },
+
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
+      { rel: "alternate", hrefLang: "en-CA", href: "https://alldent-smile-craft.lovable.app/" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://alldent-smile-craft.lovable.app/" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -109,20 +148,59 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Dentist",
+          "@type": ["Dentist", "LocalBusiness", "MedicalBusiness"],
+          "@id": "https://alldent-smile-craft.lovable.app/#dentist",
           name: "ALLDENT Family Dental",
-          image: "/og-image.jpg",
-          url: "/",
+          alternateName: "ALLDENT",
+          description:
+            "Modern family, cosmetic, implant and emergency dentistry in Mississauga, Ontario led by Dr. Rami Gilada.",
+          image: "https://alldent-smile-craft.lovable.app/og-image.jpg",
+          logo: "https://alldent-smile-craft.lovable.app/favicon.png",
+          url: "https://alldent-smile-craft.lovable.app/",
           telephone: "+1-437-333-3349",
           email: "info@alldent.ca",
           address: {
             "@type": "PostalAddress",
+            streetAddress: "0165 Canadian PI #130",
             addressLocality: "Mississauga",
             addressRegion: "ON",
+            postalCode: "L5B 4H6",
             addressCountry: "CA",
           },
-          areaServed: "Mississauga, Ontario",
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: 43.5890,
+            longitude: -79.6441,
+          },
+          hasMap: "https://www.google.com/maps?q=ALLDENT+Family+Dental+Mississauga",
+          areaServed: [
+            { "@type": "City", name: "Mississauga", "@id": "https://en.wikipedia.org/wiki/Mississauga" },
+            { "@type": "City", name: "Brampton" },
+            { "@type": "City", name: "Etobicoke" },
+            { "@type": "City", name: "Oakville" },
+            { "@type": "City", name: "Milton" },
+            { "@type": "AdministrativeArea", name: "Peel Region, Ontario" },
+            { "@type": "AdministrativeArea", name: "Greater Toronto Area" },
+          ],
+
           priceRange: "$$",
+          currenciesAccepted: "CAD",
+          paymentAccepted: "Cash, Credit Card, Debit, Insurance",
+          sameAs: [
+            "https://www.facebook.com/alldent.ca",
+            "https://www.instagram.com/alldent.ca",
+          ],
+          founder: {
+            "@type": "Person",
+            name: "Dr. Rami Gilada",
+            jobTitle: "Dentist",
+          },
+          medicalSpecialty: [
+            "Dentistry",
+            "CosmeticDentistry",
+            "Orthodontics",
+            "Endodontics",
+          ],
           openingHoursSpecification: [
             {
               "@type": "OpeningHoursSpecification",
@@ -143,6 +221,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               closes: "15:00",
             },
           ],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "ALLDENT Family Dental",
+          url: "https://alldent-smile-craft.lovable.app/",
+          potentialAction: {
+            "@type": "SearchAction",
+            target:
+              "https://alldent-smile-craft.lovable.app/services?q={search_term_string}",
+            "query-input": "required name=search_term_string",
+          },
         }),
       },
     ],

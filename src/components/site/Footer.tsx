@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, Mail, MapPin, Clock, Facebook, Instagram } from "lucide-react";
 import { NAV, SITE } from "@/lib/site";
+import logo from "@/assets/logo.png";
+
 
 export function Footer() {
   return (
@@ -8,16 +10,9 @@ export function Footer() {
       <div className="container-prose py-20 grid gap-12 md:grid-cols-4">
         <div className="md:col-span-2 space-y-5">
           <div className="flex items-center gap-3">
-            <div className="size-10 rounded-full bg-white/10 grid place-items-center font-display text-lg">
-              A
-            </div>
-            <div>
-              <div className="font-display text-xl tracking-tight">ALLDENT</div>
-              <div className="text-[10px] uppercase tracking-[0.24em] opacity-70">
-                Family Dental
-              </div>
-            </div>
+            <img src={logo} alt="ALLDENT Family Dental" className="h-16 w-auto rounded-md" />
           </div>
+
           <p className="text-sm leading-relaxed opacity-80 max-w-md">
             Complete dental care for healthy, beautiful smiles. Modern family dentistry
             with a personalized approach in Mississauga, Ontario.

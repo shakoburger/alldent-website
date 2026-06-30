@@ -49,7 +49,7 @@ const FAQS = [
   },
   {
     q: "What should I do in a dental emergency?",
-    a: "Call us immediately at (905) 270-1199. We reserve same-day appointments for emergencies like severe pain, broken teeth, or lost crowns.",
+    a: "Call us immediately at (437) 333-3349. We reserve same-day appointments for emergencies like severe pain, broken teeth, or lost crowns.",
   },
   {
     q: "How often should I visit the dentist?",

@@ -187,3 +187,15 @@
   transition: transform 0.4s ease;
 }
 .link-underline:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* Hide Lovable badge */
+#lovable-badge,
+a[href*="lovable.dev"][href*="badge"],
+a[href*="lovable.dev/?utm"],
+[data-lovable-badge],
+iframe[src*="lovable.dev/badge"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

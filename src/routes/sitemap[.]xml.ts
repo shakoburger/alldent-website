@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "";
+const BASE_URL = "https://alldent-smile-craft.lovable.app";
 
 const PATHS = [
   { path: "/", priority: "1.0", changefreq: "weekly" },

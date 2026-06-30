@@ -5,11 +5,11 @@ export const SITE = {
   phoneHref: "tel:+14373333349",
   whatsappNumber: "14373333349",
   email: "info@alldent.ca",
-  address: "Mississauga, Ontario, Canada",
-  fullAddress: "Mississauga, ON, Canada",
+  address: "0165 Canadian PI #130, Mississauga, ON L5B 4H6",
+  fullAddress: "0165 Canadian PI #130, Mississauga, ON L5B 4H6, Canada",
   social: {
-    facebook: "https://www.facebook.com/alldent.ca",
-    instagram: "https://www.instagram.com/alldent.ca",
+    facebook: "https://www.facebook.com/alldentfamilydental",
+    instagram: "https://www.instagram.com/alldentfamilydental",
   },
   hours: [
     { day: "Monday", time: "9:00 AM – 7:00 PM" },
@@ -21,7 +21,7 @@ export const SITE = {
     { day: "Sunday", time: "Closed" },
   ],
   mapEmbed:
-    "https://www.google.com/maps?q=Mississauga,%20Ontario,%20Canada&output=embed",
+    "https://www.google.com/maps?q=0165+Canadian+PI+%23130,+Mississauga,+ON+L5B+4H6&output=embed",
 } as const;
 
 export const NAV = [

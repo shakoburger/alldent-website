@@ -26,21 +26,27 @@ import { HeroVideo } from "@/components/site/HeroVideo";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ALLDENT Family Dental — Dentist in Mississauga, ON" },
+      { title: "Dentist in Mississauga, Ontario | ALLDENT Family Dental — Dr. Rami Gilada" },
       {
         name: "description",
         content:
-          "Complete dental care for healthy, beautiful smiles. Family, cosmetic, implants, Invisalign and emergency dentistry in Mississauga.",
+          "Trusted family dentist in Mississauga, Ontario, Canada. Cosmetic, implants, Invisalign and emergency care led by Dr. Rami Gilada. Serving Mississauga, Brampton, Etobicoke & Oakville. Book online.",
       },
-      { property: "og:title", content: "ALLDENT Family Dental — Dentist in Mississauga" },
+      { name: "geo.region", content: "CA-ON" },
+      { name: "geo.placename", content: "Mississauga, Ontario, Canada" },
+      { name: "geo.position", content: "43.5890;-79.6441" },
+      { name: "ICBM", content: "43.5890, -79.6441" },
+      { property: "og:locale", content: "en_CA" },
+      { property: "og:title", content: "ALLDENT Family Dental — Dentist in Mississauga, Ontario" },
       {
         property: "og:description",
         content:
-          "Modern family dental care with a personalized, comfortable approach in Mississauga, Ontario.",
+          "Modern family dental care in Mississauga, Ontario, Canada. Personalized, comfortable, and welcoming for every member of your family.",
       },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://alldent-smile-craft.lovable.app/" },
+      { property: "og:image", content: "https://alldent-smile-craft.lovable.app/og-image.jpg" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://alldent-smile-craft.lovable.app/" }],
   }),
   component: HomePage,
 });
@@ -299,15 +305,23 @@ function HomePage() {
             </Link>
           </Reveal>
           <Reveal delay={0.1}>
-            <img
-              src={familyImg}
-              alt="Happy family"
-              width={1400}
-              height={1000}
-              loading="lazy"
-              className="rounded-3xl shadow-elegant w-full object-cover aspect-[4/3]"
-            />
+            <div className="relative">
+              <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-gold/30 via-transparent to-white/10 blur-xl" />
+              <div className="absolute -bottom-6 -left-6 size-32 rounded-full bg-gold/20 blur-2xl" />
+              <div className="relative overflow-hidden rounded-[2rem] ring-1 ring-white/15 shadow-elegant">
+                <img
+                  src={familyImg}
+                  alt="Smiling family — ALLDENT patients"
+                  width={1400}
+                  height={1600}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-center aspect-[4/5]"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/40 via-transparent to-transparent" />
+              </div>
+            </div>
           </Reveal>
+
         </div>
       </section>
 

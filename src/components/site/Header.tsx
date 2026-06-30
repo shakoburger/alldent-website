@@ -4,6 +4,8 @@ import { Menu, X, Phone, CalendarCheck } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { NAV, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import logo from "@/assets/logo.png";
+
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -26,17 +28,44 @@ export function Header() {
       )}
     >
       <div className="container-prose flex items-center justify-between h-18 py-3">
-        <Link to="/" className="flex items-center gap-2 group">
-          <div className="size-9 rounded-full gradient-navy grid place-items-center text-primary-foreground shadow-soft">
-            <span className="font-display text-base leading-none">A</span>
-          </div>
-          <div className="leading-tight">
-            <div className="font-display text-lg tracking-tight text-navy">ALLDENT</div>
+        <Link to="/" className="flex items-center gap-3 group" aria-label="ALLDENT Family Dental — Home">
+          <motion.img
+            src={logo}
+            alt="ALLDENT Family Dental"
+            className="h-12 w-12 object-cover rounded-md shadow-soft"
+            initial={{ opacity: 0, scale: 0.6, rotate: -12 }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              rotate: 0,
+              y: [0, -3, 0],
+            }}
+            transition={{
+              opacity: { duration: 0.5 },
+              scale: { type: "spring", stiffness: 200, damping: 14 },
+              rotate: { type: "spring", stiffness: 200, damping: 14 },
+              y: { duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: 0.6 },
+            }}
+            whileHover={{ scale: 1.08, rotate: 4 }}
+            whileTap={{ scale: 0.95 }}
+          />
+          <motion.div
+            className="leading-tight"
+            initial={{ opacity: 0, x: -8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+          >
+            <div className="font-display text-xl tracking-tight text-navy transition-colors group-hover:text-navy-soft">
+              ALLDENT
+            </div>
             <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground -mt-0.5">
               Family Dental
             </div>
-          </div>
+          </motion.div>
         </Link>
+
+
+
 
         <nav className="hidden lg:flex items-center gap-7 text-sm">
           {NAV.map((item) => (

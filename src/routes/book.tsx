@@ -6,7 +6,7 @@ import { z } from "zod";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
-import { CalendarCheck, CheckCircle2, Sparkles, MessageCircle } from "lucide-react";
+import { CalendarCheck, CheckCircle2, Sparkles, MessageCircle, FileDown } from "lucide-react";
 import { SERVICES } from "@/lib/services-data";
 import { SITE } from "@/lib/site";
 import { submitAppointment } from "@/lib/forms.functions";
@@ -58,6 +58,7 @@ function BookPage() {
   const send = useServerFn(submitAppointment);
   const [done, setDone] = useState(false);
   const [lastSubmission, setLastSubmission] = useState<FormVals | null>(null);
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
 
   const {
     register,
@@ -71,9 +72,10 @@ function BookPage() {
 
   const onSubmit = async (vals: FormVals) => {
     try {
-      await send({ data: vals });
+      const res = await send({ data: vals });
       toast.success("Appointment request received!");
       setLastSubmission(vals);
+      setPdfUrl(res?.pdfUrl ?? null);
       setDone(true);
       reset();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -83,10 +85,10 @@ function BookPage() {
     }
   };
 
-  const whatsappHref = (() => {
-    if (!lastSubmission) return "#";
+  const buildWhatsappText = () => {
+    if (!lastSubmission) return "";
     const v = lastSubmission;
-    const text = [
+    return [
       `Hello ALLDENT, I just booked an appointment.`,
       ``,
       `Name: ${v.firstName} ${v.lastName}`,
@@ -94,13 +96,48 @@ function BookPage() {
       `Email: ${v.email}`,
       `Date: ${v.preferredDate}`,
       `Time: ${v.preferredTime}`,
-      `Reason: ${v.service}`,
+      `Service: ${v.service}`,
+      `Patient type: ${v.patientType}`,
       v.notes ? `Notes: ${v.notes}` : "",
       ``,
       `Please confirm. Thank you!`,
     ].filter(Boolean).join("\n");
+  };
+
+  const whatsappHref = (() => {
+    if (!lastSubmission) return "#";
+    const text = buildWhatsappText() + (pdfUrl ? `\n\nBooking PDF: ${pdfUrl}` : "");
     return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(text)}`;
   })();
+
+  const handleWhatsappShare = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!lastSubmission || !pdfUrl) return; // fall through to href
+    try {
+      const res = await fetch(pdfUrl);
+      if (!res.ok) throw new Error("fetch failed");
+      const blob = await res.blob();
+      const file = new File(
+        [blob],
+        `ALLDENT-Appointment-${lastSubmission.firstName}-${lastSubmission.lastName}.pdf`,
+        { type: "application/pdf" }
+      );
+      const nav = navigator as Navigator & {
+        canShare?: (data: { files: File[] }) => boolean;
+        share?: (data: { files?: File[]; text?: string; title?: string }) => Promise<void>;
+      };
+      if (nav.canShare && nav.canShare({ files: [file] }) && nav.share) {
+        e.preventDefault();
+        await nav.share({
+          title: "ALLDENT Appointment Request",
+          text: buildWhatsappText(),
+          files: [file],
+        });
+      }
+      // else fall through to wa.me link (href)
+    } catch {
+      // fall through to wa.me link
+    }
+  };
 
   return (
     <div>
@@ -155,21 +192,36 @@ function BookPage() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={handleWhatsappShare}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.55, type: "spring", stiffness: 200, damping: 16 }}
                 className="relative mt-8 inline-flex items-center justify-center gap-3 rounded-full bg-[#25D366] text-white px-8 py-4 text-base font-medium hover:opacity-95 transition shadow-elegant"
               >
                 <MessageCircle className="size-5" />
-                Send details on WhatsApp
+                Send PDF on WhatsApp
               </motion.a>
+              {pdfUrl && (
+                <motion.a
+                  href={pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6 }}
+                  className="relative mt-3 inline-flex items-center justify-center gap-2 rounded-full border border-navy text-navy px-6 py-3 text-sm font-medium hover:bg-navy hover:text-primary-foreground transition mx-2"
+                >
+                  <FileDown className="size-4" />
+                  Download appointment PDF
+                </motion.a>
+              )}
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.7 }}
                 className="relative mt-3 text-xs text-muted-foreground"
               >
-                We've pre-filled the message — just press Send.
+                We've pre-filled the WhatsApp message and attached your booking PDF — just press Send.
               </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
